@@ -1,0 +1,14 @@
+{
+  "name": "cnf-2026-changelog",
+  "version": "2026.1",
+  "private": true,
+  "description": "Canadian Nutrient File 2015 to 2026: changelog, crosswalks and tidy bilingual tables (unofficial, by NutraPlanner)",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "rebuild": "node scripts/rebuild.js"
+  }
+}

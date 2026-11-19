@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use these files, please cite them as below, and cite Health Canada's Canadian Nutrient File for the values."
+type: dataset
+title: "Canadian Nutrient File 2015 to 2026: changelog, crosswalks and tidy bilingual tables (unofficial, by NutraPlanner)"
+version: "2026.1"
+date-released: 2026-11-19
+authors:
+  - name: NutraPlanner
+    website: "https://nutraplanner.com"
+license:
+  - OGL-Canada-2.0
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/samctur/cnf-2026-changelog"
+url: "https://nutraplanner.com/canadian-nutrient-file/2026-changes"
+abstract: "A changelog and crosswalks between Health Canada's Canadian Nutrient File 2015 and 2026 (foods added, withdrawn and renamed, nutrients added and dropped, every revised value), plus tidy bilingual CNF 2026 tables, rebuilt from Health Canada's files by the included script. Not an official Health Canada product; not endorsed by Health Canada."
+keywords:
+  - "Canadian Nutrient File"
+  - "CNF 2026"
+  - "CNF 2015"
+  - "food composition"
+  - "nutrient database"
+  - "Health Canada"
+  - "open data"
+  - "crosswalk"
+references:
+  - type: dataset
+    title: "Canadian Nutrient File, 2026"
+    authors:
+      - name: Health Canada
+    year: 2026
+    url: "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109"
+    license: OGL-Canada-2.0
+  - type: dataset
+    title: "Canadian Nutrient File, 2015"
+    authors:
+      - name: Health Canada
+    year: 2015
+    url: "https://open.canada.ca/data/en/dataset/089885f9-ed53-44e6-854a-14d21a1ec2e0"
+    license: OGL-Canada-2.0

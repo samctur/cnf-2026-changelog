@@ -1,0 +1,41 @@
+{
+  "title": "Canadian Nutrient File 2015 to 2026: changelog, crosswalks and tidy bilingual tables (unofficial, by NutraPlanner)",
+  "upload_type": "dataset",
+  "version": "2026.1",
+  "description": "<p>A changelog and crosswalks between Health Canada's Canadian Nutrient File 2015 and 2026 editions (foods added, withdrawn and renamed; nutrients added and dropped; every revised value), plus tidy bilingual CNF 2026 tables, rebuilt from Health Canada's own files by the included script.</p><p>Source: Canadian Nutrient File 2015 and 2026, Health Canada. Contains information licensed under the Open Government Licence – Canada. Compared by NutraPlanner; not an official Health Canada product, and Health Canada does not endorse it.</p>",
+  "creators": [
+    {
+      "name": "NutraPlanner"
+    }
+  ],
+  "license": "ogl-canada-2.0",
+  "keywords": [
+    "Canadian Nutrient File",
+    "CNF 2026",
+    "CNF 2015",
+    "food composition",
+    "nutrient database",
+    "Health Canada",
+    "open data",
+    "crosswalk"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://open.canada.ca/data/en/dataset/089885f9-ed53-44e6-854a-14d21a1ec2e0",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://nutraplanner.com/canadian-nutrient-file/2026-changes",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Not an official Health Canada product, and not endorsed by Health Canada. Health Canada's data is under the Open Government Licence – Canada (granted by Health Canada); NutraPlanner's additions (change classifications, statuses, computed differences) are under CC BY 4.0; the code is MIT. Values are per 100 g of edible portion, as Health Canada published them."
+}
