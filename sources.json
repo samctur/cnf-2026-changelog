@@ -1,5 +1,5 @@
 {
-  "note": "Health Canada files the data is rebuilt from. scripts/rebuild.js refuses any file whose sha256 differs.",
+  "note": "Health Canada files the data is rebuilt from. scripts/rebuild.js refuses any file whose sha256 differs. When the 2015 bundle's canada.ca download fails, it tries bundleFallbackUrls in order (the Internet Archive's capture of the same URL), against the same sha256.",
   "CNF2015": {
     "dataset": "https://open.canada.ca/data/en/dataset/089885f9-ed53-44e6-854a-14d21a1ec2e0",
     "page": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/canadian-nutrient-file-2015-download-files.html",
@@ -8,6 +8,9 @@
       "url": "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/fn-an/alt_formats/zip/nutrition/fiche-nutri-data/cnf-fcen-csv.zip",
       "sha256": "fb77503d88186844cc2c27b39432d755505f97a789c97fc5973a30d0cd4b0367"
     },
+    "bundleFallbackUrls": [
+      "https://web.archive.org/web/20240924110500id_/https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/fn-an/alt_formats/zip/nutrition/fiche-nutri-data/cnf-fcen-csv.zip"
+    ],
     "entriesRead": [
       {
         "name": "FOOD NAME.csv",

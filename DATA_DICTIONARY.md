@@ -16,7 +16,7 @@ Changelog. One row per change between CNF 2015 and CNF 2026: each food added, wi
 | `name_fr_2015` | French description or name in CNF 2015. |
 | `name_fr_2026` | French description or name in CNF 2026. |
 | `detail` | What changed, in words: the food group, the kind of rename, or the nutrient's unit and coverage. |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Compared by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Comparison by NutraPlanner (CC BY 4.0); not endorsed by Health Canada." |
 
 ## `cnf-2015-2026-food-crosswalk.csv`
 
@@ -40,7 +40,7 @@ Food crosswalk. Every food code in either edition, with its status, its 2015 Foo
 | `nutrient_values_2026` | Nutrient values the food has in CNF 2026. |
 | `values_compared` | Values of nutrients both editions publish, present in both (same food only). |
 | `values_revised` | Of those, values that differ at the precision CNF 2015 published. |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Compared by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Comparison by NutraPlanner (CC BY 4.0); not endorsed by Health Canada." |
 
 ## `cnf-2015-2026-nutrient-crosswalk.csv`
 
@@ -69,7 +69,7 @@ Nutrient crosswalk. Every nutrient code in either edition: status, 2015 Nutrient
 | `values_revised_from_zero` | Of the revisions, those from a 2015 value of 0 (no percentage; never counted as over 10%). |
 | `values_revised_to_zero` | Of the revisions, those to a 2026 value of 0 (never counted as over 10%). |
 | `values_revised_on_reworded_foods` | Of the revisions, those on foods whose English name changed in wording; some of those renames re-specify the food, so the two values may not describe the same food. |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Compared by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Comparison by NutraPlanner (CC BY 4.0); not endorsed by Health Canada." |
 
 ## `cnf-2015-2026-value-changes.csv`
 
@@ -88,9 +88,9 @@ Value changes. Every nutrient value that changed for a food in both editions: re
 | `value_2015` | CNF 2015 value per 100 g, as published. |
 | `value_2026` | CNF 2026 value per 100 g, as published (trailing zeros removed). |
 | `difference` | value_2026 − value_2015, exact (revised only). It carries the published digits; Health Canada notes that the number of decimal places does not reflect the accuracy of the data. |
-| `relative_difference_pct` | difference ÷ value_2015 × 100, one decimal (revised, with a non-zero 2015 value, only). |
+| `relative_difference_pct` | difference ÷ value_2015 × 100, exact, rounded half up (away from zero) to one decimal; 0.0 when it rounds to zero, never -0.0 (revised, with a non-zero 2015 value, only). |
 | `over_10pct` | yes when the revision is more than 10% of a non-zero 2015 value, more than one unit of its last published decimal, and not to zero; no otherwise (revised only). |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Compared by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Comparison by NutraPlanner (CC BY 4.0); not endorsed by Health Canada." |
 
 ## `cnf2026-foods.csv`
 
@@ -111,7 +111,7 @@ CNF 2026 foods. Every CNF 2026 food, bilingual, with Health Canada's food group,
 | `comment_fr` | Comment_FR. |
 | `scientific_name` | ScientificName. |
 | `last_updated` | Food_Last_Updated_Date. |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner, no values changed; not endorsed by Health Canada." |
 
 ## `cnf2026-nutrients.csv`
 
@@ -126,7 +126,7 @@ CNF 2026 nutrients. Every CNF 2026 nutrient, bilingual, with its unit and publis
 | `unit` | Unit per 100 g of food: g, mg, µg, IU, kcal, kJ or NE. |
 | `decimals` | Nutrient_Decimals. |
 | `tagname` | Tagname (INFOODS tag). |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner, no values changed; not endorsed by Health Canada." |
 
 ## `cnf2026-nutrients-per-100g-wide.csv`
 
@@ -138,7 +138,7 @@ CNF 2026 nutrient matrix. One row per CNF 2026 food and one column per nutrient:
 | `name_en` | Food_Description_EN. |
 | `name_fr` | Food_Description_FR. |
 | `n<code>_<unit>` (173 columns) | One per nutrient: the value per 100 g for nutrient <code>, in <unit> (`ug` = µg). Names are in `cnf2026-nutrients.csv`. |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner, no values changed; not endorsed by Health Canada." |
 
 ## `cnf2026-household-measures.csv`
 
@@ -151,4 +151,11 @@ CNF 2026 household measures. Health Canada's household measures for each CNF 202
 | `measure_en` | Measure_Description_and_Unit_EN, as published. |
 | `measure_fr` | Measure_Description_and_Unit_FR, as published. |
 | `grams` | Measure_Weight_Conversion: grams for ONE measure. |
-| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner; not endorsed by Health Canada." |
+| `attribution` | Source and licence, on every row: "Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada 2.0, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner, no values changed; not endorsed by Health Canada." |
+
+## Data notes
+
+Rows of Health Canada's files that no file above includes, and why:
+
+- NUTRIENT AMOUNT.csv (CNF2015) row 25585: NutrientID 328 is not defined in NUTRIENT NAME.csv, left out. The row gives food 534 (Salad dressing, blue or roquefort cheese, commercial, regular) the value 0.1. 328 is the NutrientCode, not the NutrientID, of Vitamin D (D2 + D3) (NutrientID 339), and Health Canada's data is not reinterpreted here. So cnf-2015-2026-value-changes.csv lists the food's Vitamin D (D2 + D3) as new_value (0.1 µg in CNF 2026); read as nutrient code 328, it would be 0.1 µg in both editions, unchanged.
+- measure_weight_conversion.csv (CNF2026) row 6325: Measure_Code 1116 is not defined in measure_name.csv, left out.

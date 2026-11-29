@@ -1,12 +1,21 @@
 // Generated from NutraPlanner's TypeScript source openData/files.ts (types removed, comments kept).
+import { sameAtPublishedPrecision } from '../changelog/diff.js';
 import { formatCsv } from '../csvText.js';
-export const COMPARISON_ATTRIBUTION_CELL = 'Health Canada, Canadian Nutrient File 2015 and 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Compared by NutraPlanner; not endorsed by Health Canada.';
-export const CNF_2026_ATTRIBUTION_CELL = 'Health Canada, Canadian Nutrient File 2026 (Open Government Licence – Canada, https://open.canada.ca/en/open-government-licence-canada). Re-shaped by NutraPlanner; not endorsed by Health Canada.';
+import { OGL_CANADA } from '../editions.js';
+import { describeSkippedRow } from '../healthCanadaFiles.js';
+/**
+ * The attribution on every row of a comparison file, short: Health Canada's data under OGL–Canada 2.0 (with the link
+ * the licence asks for), and the comparison NutraPlanner added to it (change classifications, statuses, counts and
+ * differences) under CC BY 4.0, whose full statement and link are in the README and LICENSE.
+ */
+export const COMPARISON_ATTRIBUTION_CELL = `Health Canada, Canadian Nutrient File 2015 and 2026 (${OGL_CANADA.name.en} 2.0, ${OGL_CANADA.url.en}). Comparison by NutraPlanner (CC BY 4.0); not endorsed by Health Canada.`;
+/** The tidy CNF 2026 tables hold Health Canada's data and nothing of NutraPlanner's, so only Health Canada's licence applies. */
+export const CNF_2026_ATTRIBUTION_CELL = `Health Canada, Canadian Nutrient File 2026 (${OGL_CANADA.name.en} 2.0, ${OGL_CANADA.url.en}). Re-shaped by NutraPlanner, no values changed; not endorsed by Health Canada.`;
+export const VALUE_CHANGES_FILE = 'cnf-2015-2026-value-changes.csv';
 const ATTRIBUTION_COLUMN = (cell) => ({ name: 'attribution', description: `Source and licence, on every row: "${cell}"` });
 function file(spec, rows) {
     return { ...spec, text: formatCsv(spec.columns.map((c) => c.name), rows) };
 }
-const relativePct = (relative) => (relative === null ? null : (relative * 100).toFixed(1));
 function groupNameEn(data, code) {
     return code === null ? null : (data.groups.get(code)?.nameEn ?? null);
 }
@@ -142,7 +151,7 @@ function nutrientCrosswalkFile(diff) {
 function valueChangesFile(before, after, diff) {
     const sorted = [...diff.values].sort((a, b) => a.foodCode - b.foodCode || a.nutrientCode - b.nutrientCode);
     return file({
-        name: 'cnf-2015-2026-value-changes.csv',
+        name: VALUE_CHANGES_FILE,
         title: 'Value changes',
         description: 'Every nutrient value that changed for a food in both editions: revised, newly published, or no longer published. Values are per 100 g, as Health Canada published them.',
         onSite: true,
@@ -158,7 +167,7 @@ function valueChangesFile(before, after, diff) {
             { name: 'value_2015', description: 'CNF 2015 value per 100 g, as published.' },
             { name: 'value_2026', description: 'CNF 2026 value per 100 g, as published (trailing zeros removed).' },
             { name: 'difference', description: 'value_2026 − value_2015, exact (revised only). It carries the published digits; Health Canada notes that the number of decimal places does not reflect the accuracy of the data.' },
-            { name: 'relative_difference_pct', description: 'difference ÷ value_2015 × 100, one decimal (revised, with a non-zero 2015 value, only).' },
+            { name: 'relative_difference_pct', description: 'difference ÷ value_2015 × 100, exact, rounded half up (away from zero) to one decimal; 0.0 when it rounds to zero, never -0.0 (revised, with a non-zero 2015 value, only).' },
             { name: 'over_10pct', description: 'yes when the revision is more than 10% of a non-zero 2015 value, more than one unit of its last published decimal, and not to zero; no otherwise (revised only).' },
             ATTRIBUTION_COLUMN(COMPARISON_ATTRIBUTION_CELL),
         ],
@@ -166,7 +175,7 @@ function valueChangesFile(before, after, diff) {
         const n = after.nutrients.get(v.nutrientCode) ?? before.nutrients.get(v.nutrientCode);
         return [
             v.foodCode, after.foods.get(v.foodCode).nameEn, before.foods.get(v.foodCode).nameEn, v.foodNameChangeEn,
-            v.nutrientCode, n.nameEn, n.unit, v.kind, v.before, v.after, v.difference, relativePct(v.relative),
+            v.nutrientCode, n.nameEn, n.unit, v.kind, v.before, v.after, v.difference, v.relativePct,
             v.kind === 'revised' ? (v.material ? 'yes' : 'no') : null, COMPARISON_ATTRIBUTION_CELL,
         ];
     }));
@@ -272,8 +281,51 @@ export function buildOpenDataFiles(before, after, diff) {
         measuresFile(after),
     ];
 }
-/** The data dictionary: one section per file, one row per column. The wide matrix's nutrient columns are summarised. */
-export function dataDictionaryMarkdown(files) {
+// ── Data notes ────────────────────────────────────────────────────────────────────────────────────────────────────
+/**
+ * What a CNF 2015 value row whose NutrientID is undefined would say if the id were read as a NutrientCode instead.
+ * The comparison never reinterprets Health Canada's data: the row stays left out, and this only tells a reader what
+ * the other reading would change (CNF 2015 row 25,585 gives NutrientID 328, which is vitamin D's NutrientCode).
+ */
+function readAsNutrientCode(before, after, diff, s) {
+    if (s.kind !== 'unknown_reference' || s.field !== 'NutrientID' || s.foodCode === undefined || s.amount === undefined)
+        return null;
+    const nutrient = before.nutrients.get(Number(s.value));
+    const food = before.foods.get(s.foodCode);
+    if (!nutrient || !food)
+        return null;
+    const name = (after.nutrients.get(nutrient.code) ?? nutrient).nameEn;
+    const foodId = food.foodId2015 !== null && food.foodId2015 !== food.code ? `FoodID ${food.foodId2015}, ` : '';
+    const lines = [
+        `The row gives food ${food.code} (${foodId}${food.nameEn}) the value ${s.amount}.`,
+        `${s.value} is the NutrientCode, not the NutrientID, of ${name} (NutrientID ${nutrient.nutrientId2015}), and Health Canada's data is not reinterpreted here.`,
+    ];
+    const listed = diff.values.find((v) => v.foodCode === food.code && v.nutrientCode === nutrient.code);
+    if (listed?.kind === 'new_value' && listed.after !== null) {
+        const unit = nutrient.unit;
+        const reading = s.amount === listed.after
+            ? `${s.amount} ${unit} in both editions, unchanged`
+            : `${s.amount} ${unit} in CNF 2015 and ${listed.after} ${unit} in CNF 2026, ${sameAtPublishedPrecision(s.amount, listed.after, nutrient.decimals) ? 'unchanged at the precision 2015 published' : 'a revision'}`;
+        lines.push(`So ${VALUE_CHANGES_FILE} lists the food's ${name} as new_value (${listed.after} ${unit} in CNF 2026); read as nutrient code ${nutrient.code}, it would be ${reading}.`);
+    }
+    return lines.join(' ');
+}
+/**
+ * One line per Health Canada row the comparison leaves out, with the reason (the README and the data dictionary carry
+ * them; the rebuild writes the same lines).
+ */
+export function dataNotes(before, after, diff) {
+    const note = (data, s) => {
+        const reading = data === before ? readAsNutrientCode(before, after, diff, s) : null;
+        return `${s.file} (${data.edition}) row ${s.row}: ${describeSkippedRow(s)}, left out.${reading ? ` ${reading}` : ''}`;
+    };
+    return [...before.skipped.map((s) => note(before, s)), ...after.skipped.map((s) => note(after, s))];
+}
+/**
+ * The data dictionary: one section per file, one row per column (the wide matrix's nutrient columns are summarised),
+ * then the data notes.
+ */
+export function dataDictionaryMarkdown(files, notes) {
     const lines = ['# Data dictionary', '', 'All files are UTF-8 with a byte-order mark, comma-separated, one header row. Values are per 100 g of edible portion unless a column says otherwise.', ''];
     const cell = (s) => s.replace(/\|/g, '\\|');
     for (const f of files) {
@@ -289,6 +341,9 @@ export function dataDictionaryMarkdown(files) {
             lines.push(`| \`${c.name}\` | ${cell(c.description)} |`);
         }
         lines.push('');
+    }
+    if (notes.length > 0) {
+        lines.push('## Data notes', '', 'Rows of Health Canada\'s files that no file above includes, and why:', '', ...notes.map((n) => `- ${n}`), '');
     }
     return `${lines.join('\n').trimEnd()}\n`;
 }
