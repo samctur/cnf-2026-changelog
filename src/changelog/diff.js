@@ -55,6 +55,29 @@ export function decimalDifference(before, after) {
     const scale = Math.max(fractionDigits(before), fractionDigits(after));
     return unscaled(scaled(after, scale) - scaled(before, scale), scale);
 }
+/** Decimal places the relative difference is published to. */
+export const RELATIVE_PCT_DECIMALS = 1;
+/**
+ * (after − before) ÷ before × 100 as text with {@link RELATIVE_PCT_DECIMALS} decimals, rounded half up (a tie goes away
+ * from zero: 6.75 → 6.8, −6.75 → −6.8); null when `before` is zero. Exact (scaled integers): floating point would
+ * round some exact ties down. A change that rounds to zero is "0.0", never "-0.0".
+ */
+export function relativeDifferencePct(before, after) {
+    const scale = Math.max(fractionDigits(before), fractionDigits(after));
+    const b = scaled(before, scale);
+    if (b === 0n)
+        return null;
+    const delta = scaled(after, scale) - b;
+    const unit = 10n ** BigInt(RELATIVE_PCT_DECIMALS);
+    const numerator = delta * 100n * unit;
+    const negative = (numerator < 0n) !== (b < 0n);
+    const n = numerator < 0n ? -numerator : numerator;
+    const d = b < 0n ? -b : b;
+    // Units of 10^-RELATIVE_PCT_DECIMALS percent, rounded half up on the magnitude: floor(n/d + 1/2).
+    const rounded = (2n * n + d) / (2n * d);
+    const text = `${rounded / unit}.${(rounded % unit).toString().padStart(RELATIVE_PCT_DECIMALS, '0')}`;
+    return negative && rounded !== 0n ? `-${text}` : text;
+}
 /**
  * True when `after` rounds to `before` at the precision `before` was published to: at least `decimals` places (the
  * old edition's published decimals for the nutrient), or more if the old figure itself carries more. Inclusive at
@@ -140,7 +163,7 @@ export function diffEditions(before, after, reusedCodes = CNF_2015_2026_REUSED_C
                     s.newValues++;
                 else
                     s.noLongerPublished++;
-                values.push({ foodCode: code, nutrientCode, kind, before: v0, after: v1, difference: null, relative: null, material: false, foodNameChangeEn: nameChangeEn });
+                values.push({ foodCode: code, nutrientCode, kind, before: v0, after: v1, difference: null, relativePct: null, material: false, foodNameChangeEn: nameChangeEn });
                 continue;
             }
             compared++;
@@ -155,7 +178,6 @@ export function diffEditions(before, after, reusedCodes = CNF_2015_2026_REUSED_C
                 s.up++;
             else
                 s.down++;
-            const relative = n0 === 0 ? null : (n1 - n0) / n0;
             const material = isMaterialRevision(v0, v1, nutrient.decimals);
             if (material)
                 s.revisedMaterially++;
@@ -166,7 +188,8 @@ export function diffEditions(before, after, reusedCodes = CNF_2015_2026_REUSED_C
             if (nameChangeEn === 'wording')
                 s.revisedOnRewordedFoods++;
             values.push({
-                foodCode: code, nutrientCode, kind: 'revised', before: v0, after: v1, difference: decimalDifference(v0, v1), relative, material,
+                foodCode: code, nutrientCode, kind: 'revised', before: v0, after: v1, difference: decimalDifference(v0, v1),
+                relativePct: relativeDifferencePct(v0, v1), material,
                 foodNameChangeEn: nameChangeEn,
             });
         }

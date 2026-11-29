@@ -38,8 +38,23 @@ export const CNF_2026_USERS_GUIDE_URL = {
 export const OGL_CANADA = {
     name: { en: 'Open Government Licence – Canada', fr: 'Licence du gouvernement ouvert – Canada' },
     url: { en: 'https://open.canada.ca/en/open-government-licence-canada', fr: 'https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada' },
-    /** SPDX identifier (used in CITATION.cff, .zenodo.json and the Dataset JSON-LD). */
+    /** SPDX identifier (used in CITATION.cff and the open-data repository). */
     spdx: 'OGL-Canada-2.0',
+};
+/** The licence of NutraPlanner's own additions to the changelog: the change classifications, statuses, counts and differences. */
+export const CC_BY_4 = {
+    name: { en: 'Creative Commons Attribution 4.0 International', fr: 'Creative Commons Attribution 4.0 International' },
+    url: { en: 'https://creativecommons.org/licenses/by/4.0/', fr: 'https://creativecommons.org/licenses/by/4.0/deed.fr' },
+    spdx: 'CC-BY-4.0',
+};
+/**
+ * Which licence covers what in the CNF 2015 → 2026 changelog, in one line: Health Canada's data stays under its own
+ * OGL–Canada 2.0 grant, and only the comparison added to it is CC BY 4.0. The changelog page, its Dataset JSON-LD and
+ * the open-data repository say the same.
+ */
+export const CNF_CHANGELOG_LICENCES = {
+    en: 'Health Canada\'s data: Open Government Licence – Canada 2.0. The comparison added to it (change classifications, statuses, counts and differences): CC BY 4.0.',
+    fr: 'Données de Santé Canada : Licence du gouvernement ouvert – Canada 2.0. La comparaison qui s’y ajoute (classement des changements, statuts, décomptes et écarts) : CC BY 4.0.',
 };
 /**
  * The attribution line. OGL-Canada's own wording ("Contains information licensed under the Open Government Licence –
@@ -49,8 +64,18 @@ export const CNF_ATTRIBUTION = {
     en: 'Source: Canadian Nutrient File 2026, Health Canada. Contains information licensed under the Open Government Licence – Canada. Compiled by NutraPlanner; not an official Health Canada product, and Health Canada does not endorse it.',
     fr: 'Source : Fichier canadien sur les éléments nutritifs 2026, Santé Canada. Contient des informations visées par la Licence du gouvernement ouvert – Canada. Compilé par NutraPlanner; ce n’est pas un produit officiel de Santé Canada, et Santé Canada ne l’approuve pas.',
 };
+/** The attribution for a page that shows CNF 2015 values only (a food CNF 2026 withdrew). */
+export const CNF_2015_ATTRIBUTION = {
+    en: 'Source: Canadian Nutrient File 2015, Health Canada. Contains information licensed under the Open Government Licence – Canada. Compiled by NutraPlanner; not an official Health Canada product, and Health Canada does not endorse it.',
+    fr: 'Source : Fichier canadien sur les éléments nutritifs 2015, Santé Canada. Contient des informations visées par la Licence du gouvernement ouvert – Canada. Compilé par NutraPlanner; ce n’est pas un produit officiel de Santé Canada, et Santé Canada ne l’approuve pas.',
+};
 /** The same attribution for a page or file that compares the two editions. */
 export const CNF_COMPARISON_ATTRIBUTION = {
     en: 'Source: Canadian Nutrient File 2015 and 2026, Health Canada. Contains information licensed under the Open Government Licence – Canada. Compared by NutraPlanner; not an official Health Canada product, and Health Canada does not endorse it.',
     fr: 'Source : Fichier canadien sur les éléments nutritifs 2015 et 2026, Santé Canada. Contient des informations visées par la Licence du gouvernement ouvert – Canada. Comparaison réalisée par NutraPlanner; ce n’est pas un produit officiel de Santé Canada, et Santé Canada ne l’approuve pas.',
+};
+/** The attribution for a page that shows one edition only. */
+export const CNF_EDITION_ATTRIBUTION = {
+    CNF2026: CNF_ATTRIBUTION,
+    CNF2015: CNF_2015_ATTRIBUTION,
 };

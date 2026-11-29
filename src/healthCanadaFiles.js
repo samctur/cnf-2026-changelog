@@ -112,7 +112,7 @@ export function readCnf2015(files) {
             return;
         }
         if (nutrient === undefined) {
-            skipped.push(unknownRef('NUTRIENT AMOUNT.csv', row, 'NutrientID', nutrientId, 'NUTRIENT NAME.csv'));
+            skipped.push({ ...unknownRef('NUTRIENT AMOUNT.csv', row, 'NutrientID', nutrientId, 'NUTRIENT NAME.csv'), foodCode: food, ...(value === null ? {} : { amount: value }) });
             return;
         }
         if (value === null) {
@@ -163,7 +163,7 @@ export function readCnf2026(files) {
             return;
         }
         if (!nutrients.has(nutrient)) {
-            skipped.push(unknownRef('nutrient_amount.csv', row, 'Nutrient_Code', nutrient, 'nutrient_name.csv'));
+            skipped.push({ ...unknownRef('nutrient_amount.csv', row, 'Nutrient_Code', nutrient, 'nutrient_name.csv'), foodCode: food, ...(value === null ? {} : { amount: value }) });
             return;
         }
         if (value === null) {

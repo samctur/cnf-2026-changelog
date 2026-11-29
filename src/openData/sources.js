@@ -6,6 +6,13 @@ export const CNF_2015_SOURCE = {
         url: 'https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/fn-an/alt_formats/zip/nutrition/fiche-nutri-data/cnf-fcen-csv.zip',
         sha256: 'fb77503d88186844cc2c27b39432d755505f97a789c97fc5973a30d0cd4b0367',
     },
+    /**
+     * Copies of the same bundle, tried in order when the canada.ca download fails: the Internet Archive's capture of
+     * that URL (`id_` serves the original bytes, not the archive's replay page). The bundle's sha256 above still decides.
+     */
+    bundleFallbackUrls: [
+        'https://web.archive.org/web/20240924110500id_/https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/fn-an/alt_formats/zip/nutrition/fiche-nutri-data/cnf-fcen-csv.zip',
+    ],
     /** The bundle's entries the rebuild reads, with their own sha256. */
     entries: [
         { name: 'FOOD NAME.csv', sha256: '92e87e352cf37860379ad24fc9dfcf429346cc9c79613578626938a2da70f559' },

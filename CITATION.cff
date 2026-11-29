@@ -24,14 +24,14 @@ keywords:
   - "open data"
   - "crosswalk"
 references:
-  - type: dataset
+  - type: database
     title: "Canadian Nutrient File, 2026"
     authors:
       - name: Health Canada
     year: 2026
     url: "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109"
     license: OGL-Canada-2.0
-  - type: dataset
+  - type: database
     title: "Canadian Nutrient File, 2015"
     authors:
       - name: Health Canada
